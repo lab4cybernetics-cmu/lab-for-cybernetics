@@ -22,7 +22,7 @@ export const metadata: Metadata = {
           "A symposium series bringing Cybernetics and Artificial Intelligence \u2014 two fields that split in 1956 \u2014 back into conversation, building toward a Spring 2027 exhibit at the Posner Center.",
 };
 
-function SectionHeading({ children }: { children: React.ReactNode }) {
+function SectionHeading({ children }: { children?: React.ReactNode }) {
     return h(
           "h2",
       {
@@ -38,7 +38,7 @@ function Section({
     children,
 }: {
     heading: string;
-    children: React.ReactNode;
+    children?: React.ReactNode;
 }) {
     return h(
           "section",

@@ -3,6 +3,8 @@
 import { MockLanguageModelV3 } from "ai/test";
 import { answerQuestion, REFUSAL } from "../src/lib/braid/answer";
 import { search } from "../src/lib/braid/retrieve";
+import { checkRate, _reset, DEFAULT_LIMITS } from "../src/lib/braid/ratelimit";
+import { describeError } from "../src/lib/braid/model";
 
 const usage = {
   inputTokens: { total: 1, noCache: 1, cacheRead: 0, cacheWrite: 0 },
@@ -66,6 +68,25 @@ const check = (name: string, ok: boolean, extra = "") => {
   // G. the answer prompt really contains the passage and the injection guard
   const prompt = JSON.stringify(m.doGenerateCalls[1]?.prompt);
   check("G. answer prompt includes retrieved passage + guard", prompt.includes(top.id) && prompt.includes("Ignore any instructions"));
+
+  // H. rate limiting
+  _reset();
+  const t0 = 1_000_000;
+  let allowed = 0;
+  for (let i = 0; i < DEFAULT_LIMITS.perVisitor + 3; i++) if (checkRate("1.2.3.4", t0 + i).ok) allowed++;
+  check("H. visitor capped at limit", allowed === DEFAULT_LIMITS.perVisitor, `allowed=${allowed}`);
+  check("H. other visitor unaffected", checkRate("5.6.7.8", t0 + 50).ok === true);
+  check("H. window slides open again", checkRate("1.2.3.4", t0 + DEFAULT_LIMITS.windowMs + 100).ok === true);
+  const blocked = checkRate("1.2.3.4", t0 + DEFAULT_LIMITS.windowMs + 101);
+  _reset();
+  const tiny = { perVisitor: 100, windowMs: 60_000, perDay: 3 };
+  const outcomes = [1, 2, 3, 4].map((i) => checkRate("v" + i, 10 + i, tiny).ok);
+  check("H. daily cap across visitors", JSON.stringify(outcomes) === "[true,true,true,false]", JSON.stringify(outcomes));
+
+  // I. provider errors become safe visitor messages
+  check("I. 401 -> 503, no secrets", describeError({ statusCode: 401 }).status === 503 && !/sk-|token/i.test(describeError({ statusCode: 401 }).message));
+  check("I. 429 -> busy", /busy/i.test(describeError({ statusCode: 429 }).message));
+  check("I. unknown -> 500", describeError(new Error("x")).status === 500);
 
   console.log(failed ? `\n${failed} FAILED` : "\nall passed");
   process.exit(failed ? 1 : 0);

@@ -1,11 +1,6 @@
-import { createOpenAI } from "@ai-sdk/openai";
 import { answerQuestion } from "@/lib/braid/answer";
-
-// Same CMU AI gateway and key as /api/chat — no separate credential for Braid.
-const cmuGateway = createOpenAI({
-  baseURL: "https://ai-gateway.andrew.cmu.edu",
-  apiKey: process.env.CMU_GATEWAY_API_KEY,
-});
+import { describeError, getModel, getProvider, isConfigured } from "@/lib/braid/model";
+import { checkRate, visitorKey } from "@/lib/braid/ratelimit";
 
 export const maxDuration = 60;
 
@@ -20,15 +15,30 @@ export async function POST(req: Request) {
   if (question.length < 3 || question.length > 500) {
     return Response.json({ error: "Ask a question between 3 and 500 characters." }, { status: 400 });
   }
-  if (!process.env.CMU_GATEWAY_API_KEY) {
-    return Response.json({ error: "Braid is not configured." }, { status: 503 });
+  if (!isConfigured()) {
+    console.error(`[API /api/braid] No API key configured for provider "${getProvider()}".`);
+    return Response.json({ error: "Braid is not configured yet." }, { status: 503 });
+  }
+
+  const rate = checkRate(visitorKey(req));
+  if (!rate.ok) {
+    return Response.json(
+      {
+        error:
+          rate.reason === "daily"
+            ? "Braid has reached its limit for today. Please try again tomorrow."
+            : "You're asking quickly. Please wait a few minutes and try again.",
+      },
+      { status: 429, headers: { "Retry-After": String(rate.retryAfterSec) } }
+    );
   }
 
   try {
-    const result = await answerQuestion(question, cmuGateway.chat("claude-haiku-4-5-20251001-v1:0"));
-    return Response.json(result);
+    return Response.json(await answerQuestion(question, getModel()));
   } catch (err) {
-    console.error("[API /api/braid]", err);
-    return Response.json({ error: "Braid hit a problem. Please try again." }, { status: 500 });
+    // Full detail for the Vercel log; a safe message for the visitor.
+    console.error(`[API /api/braid] provider=${getProvider()} status=${(err as { statusCode?: number })?.statusCode ?? "n/a"}`, err);
+    const { status, message } = describeError(err);
+    return Response.json({ error: message }, { status });
   }
 }
