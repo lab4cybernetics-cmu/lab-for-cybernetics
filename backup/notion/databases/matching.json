@@ -44,9 +44,351 @@
     "url": "https://app.notion.com/p/2f5526fb7d8d80e89ea0d8ace193eef7",
     "public_url": null,
     "archived": false,
-    "request_id": "53f169be-a957-4551-bb47-34fe21f7ec06"
+    "request_id": "dca6a649-eddc-4efd-a589-fbc22c802721"
   },
   "entries": [
+    {
+      "page": {
+        "object": "page",
+        "id": "42a526fb-7d8d-819b-8ce5-e039d17848c8",
+        "created_time": "2026-12-02T13:05:00.000Z",
+        "last_edited_time": "2026-12-02T13:05:00.000Z",
+        "created_by": {
+          "object": "user",
+          "id": "332526fb-7d8d-81f4-9bb4-002752c7b608"
+        },
+        "last_edited_by": {
+          "object": "user",
+          "id": "332526fb-7d8d-81f4-9bb4-002752c7b608"
+        },
+        "cover": null,
+        "icon": null,
+        "parent": {
+          "type": "data_source_id",
+          "data_source_id": "2f5526fb-7d8d-807a-898e-000b5108f5e6",
+          "database_id": "2f5526fb-7d8d-80e8-9ea0-d8ace193eef7"
+        },
+        "in_trash": false,
+        "is_archived": false,
+        "is_locked": false,
+        "properties": {
+          "Email": {
+            "id": "%3AaWC",
+            "type": "email",
+            "email": "karine.halpern@proton.me"
+          },
+          "Practitioner Status": {
+            "id": "%3BW%3AD",
+            "type": "status",
+            "status": {
+              "id": "igHp",
+              "name": "Have identified but need more",
+              "color": "orange"
+            }
+          },
+          "Verification Code": {
+            "id": "%3FKkC",
+            "type": "rich_text",
+            "rich_text": []
+          },
+          "Website": {
+            "id": "Jl%3CE",
+            "type": "url",
+            "url": "https://transmediaready.com/2026/01/01/karinehalpern/"
+          },
+          "Domain": {
+            "id": "KOgJ",
+            "type": "rich_text",
+            "rich_text": [
+              {
+                "type": "text",
+                "text": {
+                  "content": "transmedia history, transmedia design, orchestration of transmedia design, sciences of information and communication, media studies, transmedia studies, digital humanities. \nPh.D in progress, defense in 2027, after a 30-year career in the media and cultural industries (France, Belgium, USA). ",
+                  "link": null
+                },
+                "annotations": {
+                  "bold": false,
+                  "italic": false,
+                  "strikethrough": false,
+                  "underline": false,
+                  "code": false,
+                  "color": "default"
+                },
+                "plain_text": "transmedia history, transmedia design, orchestration of transmedia design, sciences of information and communication, media studies, transmedia studies, digital humanities. \nPh.D in progress, defense in 2027, after a 30-year career in the media and cultural industries (France, Belgium, USA). ",
+                "href": null
+              }
+            ]
+          },
+          "Survey Feedback": {
+            "id": "Oo%3DL",
+            "type": "rich_text",
+            "rich_text": [
+              {
+                "type": "text",
+                "text": {
+                  "content": "Not for the moment. (I love it!) #hope.",
+                  "link": null
+                },
+                "annotations": {
+                  "bold": false,
+                  "italic": false,
+                  "strikethrough": false,
+                  "underline": false,
+                  "code": false,
+                  "color": "default"
+                },
+                "plain_text": "Not for the moment. (I love it!) #hope.",
+                "href": null
+              }
+            ]
+          },
+          "Code Expires At": {
+            "id": "S%3Cnn",
+            "type": "date",
+            "date": null
+          },
+          "What to Conserve": {
+            "id": "SdGV",
+            "type": "rich_text",
+            "rich_text": [
+              {
+                "type": "text",
+                "text": {
+                  "content": "I want to re-connect with my American peers and friends, and go back to the USA for a post-doc research project. \nPossibly on the systems of transmedia design, and futures literacy, but open to any topic related to my specialities.\nI am also interested in online seminars and looking for funds for studies (starting spring 2027).",
+                  "link": null
+                },
+                "annotations": {
+                  "bold": false,
+                  "italic": false,
+                  "strikethrough": false,
+                  "underline": false,
+                  "code": false,
+                  "color": "default"
+                },
+                "plain_text": "I want to re-connect with my American peers and friends, and go back to the USA for a post-doc research project. \nPossibly on the systems of transmedia design, and futures literacy, but open to any topic related to my specialities.\nI am also interested in online seminars and looking for funds for studies (starting spring 2027).",
+                "href": null
+              }
+            ]
+          },
+          "Effective Collaboration": {
+            "id": "VHk%7D",
+            "type": "rich_text",
+            "rich_text": [
+              {
+                "type": "text",
+                "text": {
+                  "content": "I shall be eligible for a postdoc starting during the summer of 2027 or later, for 2, 3 or more years in any place/location, in English with translation into French. \nMobile and eligible for visas, no strings attached.\nSeveral US references/referees available.",
+                  "link": null
+                },
+                "annotations": {
+                  "bold": false,
+                  "italic": false,
+                  "strikethrough": false,
+                  "underline": false,
+                  "code": false,
+                  "color": "default"
+                },
+                "plain_text": "I shall be eligible for a postdoc starting during the summer of 2027 or later, for 2, 3 or more years in any place/location, in English with translation into French. \nMobile and eligible for visas, no strings attached.\nSeveral US references/referees available.",
+                "href": null
+              }
+            ]
+          },
+          "Resend Count": {
+            "id": "YSwa",
+            "type": "number",
+            "number": null
+          },
+          "Time Commitment": {
+            "id": "%5Cl%5B_",
+            "type": "select",
+            "select": {
+              "id": "]lua",
+              "name": "as-needed",
+              "color": "pink"
+            }
+          },
+          "User Type": {
+            "id": "_ZHz",
+            "type": "select",
+            "select": {
+              "id": "7b204a76-8fdb-4d06-b059-f8486482acc6",
+              "name": "Scholar",
+              "color": "green"
+            }
+          },
+          "Submission Date": {
+            "id": "aIFv",
+            "type": "date",
+            "date": {
+              "start": "2026-12-02T13:05:00.000+00:00",
+              "end": null,
+              "time_zone": null
+            }
+          },
+          "Committed To": {
+            "id": "ayzX",
+            "type": "rich_text",
+            "rich_text": [
+              {
+                "type": "text",
+                "text": {
+                  "content": "30-year immersion in practice led me to a non-funded part-time Ph.D (in French, based in Paris), I have studied social sciences since 2020 in order to better combine field work, media studies, cultural studies, and digital humanities, as well as innovation and management, and the recent design studies. \nMy best asset is my network. I turn 62 in 2027 and proud to make a point about doing a Ph.D to close a career. Teaching digital humanities since this current year 2026.\nI have created a card game to understand and share about transmedia in 2011. \nBefore I used to work in the film and cultural industries. \nIn 2025 I certified in futures literacy to look for more connexion between transmedia studies and management studies and socio-economics. \n",
+                  "link": null
+                },
+                "annotations": {
+                  "bold": false,
+                  "italic": false,
+                  "strikethrough": false,
+                  "underline": false,
+                  "code": false,
+                  "color": "default"
+                },
+                "plain_text": "30-year immersion in practice led me to a non-funded part-time Ph.D (in French, based in Paris), I have studied social sciences since 2020 in order to better combine field work, media studies, cultural studies, and digital humanities, as well as innovation and management, and the recent design studies. \nMy best asset is my network. I turn 62 in 2027 and proud to make a point about doing a Ph.D to close a career. Teaching digital humanities since this current year 2026.\nI have created a card game to understand and share about transmedia in 2011. \nBefore I used to work in the film and cultural industries. \nIn 2025 I certified in futures literacy to look for more connexion between transmedia studies and management studies and socio-economics. \n",
+                "href": null
+              }
+            ]
+          },
+          "Keywords": {
+            "id": "kpPn",
+            "type": "multi_select",
+            "multi_select": [
+              {
+                "id": "38c0c033-7010-4b68-af4f-9558f07f4d89",
+                "name": "2nd order cybernetics",
+                "color": "orange"
+              },
+              {
+                "id": "1e400d9c-4333-4869-a1e8-6497facbc638",
+                "name": "Anthropocentric design",
+                "color": "red"
+              },
+              {
+                "id": "6d92ac0b-1ae8-46b4-a849-dfa108a80bc8",
+                "name": "transmedia",
+                "color": "red"
+              },
+              {
+                "id": "3f072bc7-8c8a-41b6-b729-e5eb60ccf2cf",
+                "name": "project management",
+                "color": "brown"
+              },
+              {
+                "id": "565fd36c-5622-4691-a219-fd9c1d204402",
+                "name": "digital content",
+                "color": "brown"
+              },
+              {
+                "id": "98f13af0-dff6-4c04-91c8-3732b4c45465",
+                "name": "design",
+                "color": "purple"
+              },
+              {
+                "id": "08d2b34f-bd42-420f-bec2-e9de05adbe97",
+                "name": "Systems thinking",
+                "color": "yellow"
+              },
+              {
+                "id": "a57f9781-f23b-4c18-9fc0-839babe410e4",
+                "name": "sociology of innovation",
+                "color": "gray"
+              },
+              {
+                "id": "8d44fba8-85f5-474b-baa4-11b3afa28dde",
+                "name": "Ethnography",
+                "color": "blue"
+              },
+              {
+                "id": "8c04fd1d-e64a-4802-b05d-191b62f362df",
+                "name": "facilitation",
+                "color": "red"
+              }
+            ]
+          },
+          "About": {
+            "id": "oust",
+            "type": "rich_text",
+            "rich_text": [
+              {
+                "type": "text",
+                "text": {
+                  "content": "",
+                  "link": null
+                },
+                "annotations": {
+                  "bold": false,
+                  "italic": false,
+                  "strikethrough": false,
+                  "underline": false,
+                  "code": false,
+                  "color": "default"
+                },
+                "plain_text": "",
+                "href": null
+              }
+            ]
+          },
+          "Organization": {
+            "id": "s%60Xh",
+            "type": "select",
+            "select": {
+              "id": "24531af0-09c2-4630-aae4-3f84184c2837",
+              "name": "Conservatoire des arts et métiers -  Paris",
+              "color": "brown"
+            }
+          },
+          "Why Important": {
+            "id": "zec%7C",
+            "type": "rich_text",
+            "rich_text": [
+              {
+                "type": "text",
+                "text": {
+                  "content": "I have several data sets that are unique and need to share it for legacy and social sciences. I try to share the acquired knowledge from the fields and progress in the English language, as well as planning to transform my research into a methodology. ",
+                  "link": null
+                },
+                "annotations": {
+                  "bold": false,
+                  "italic": false,
+                  "strikethrough": false,
+                  "underline": false,
+                  "code": false,
+                  "color": "default"
+                },
+                "plain_text": "I have several data sets that are unique and need to share it for legacy and social sciences. I try to share the acquired knowledge from the fields and progress in the English language, as well as planning to transform my research into a methodology. ",
+                "href": null
+              }
+            ]
+          },
+          "Name": {
+            "id": "title",
+            "type": "title",
+            "title": [
+              {
+                "type": "text",
+                "text": {
+                  "content": "Karine Halpern",
+                  "link": null
+                },
+                "annotations": {
+                  "bold": false,
+                  "italic": false,
+                  "strikethrough": false,
+                  "underline": false,
+                  "code": false,
+                  "color": "default"
+                },
+                "plain_text": "Karine Halpern",
+                "href": null
+              }
+            ]
+          }
+        },
+        "url": "https://app.notion.com/p/Karine-Halpern-42a526fb7d8d819b8ce5e039d17848c8",
+        "public_url": null,
+        "archived": false
+      },
+      "blocks": []
+    },
     {
       "page": {
         "object": "page",
