@@ -27,7 +27,7 @@ export function getModel(): LanguageModel {
     baseURL: "https://ai-gateway.andrew.cmu.edu",
     apiKey: process.env.CMU_GATEWAY_API_KEY,
   });
-  return gateway.chat(process.env.BRAID_CMU_MODEL || "claude-haiku-4-5-20251001-v1:0");
+  return gateway.chat(process.env.BRAID_CMU_MODEL || "us.anthropic.claude-haiku-4-5-20251001-v1:0");
 }
 
 /** Map a provider error to a safe, accurate message for visitors. Details stay in the server log. */

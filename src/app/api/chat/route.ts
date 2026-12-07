@@ -8,6 +8,13 @@ const cmuGateway = createOpenAI({
     apiKey: process.env.CMU_GATEWAY_API_KEY,
 });
 
+/**
+ * The gateway lists Anthropic models with a provider prefix
+ * (us.anthropic.<name>). Overridable with CMU_GATEWAY_MODEL so a model
+ * rename is a Vercel setting rather than a code change.
+ */
+const CHAT_MODEL = process.env.CMU_GATEWAY_MODEL || "us.anthropic.claude-haiku-4-5-20251001-v1:0";
+
 export const maxDuration = 60;
 
 function inferExplicitPriorityPool(messages: any[]): 'practitioner' | 'scholar' | null {
@@ -40,7 +47,7 @@ export async function POST(req: Request) {
 
         // Decide which pool to prioritize via sub-inference
         const { object: decision } = await generateObject({
-            model: cmuGateway.chat('claude-haiku-4-5-20251001-v1:0'),
+            model: cmuGateway.chat(CHAT_MODEL),
             schema: z.object({
                 intent: z.enum(['chat', 'match']),
                 priorityPool: z.enum(['practitioner', 'scholar']),
@@ -107,7 +114,7 @@ ${JSON.stringify(userProfile, null, 2)}`;
         let remainingSlots = 3;
 
         const result = streamText({
-            model: cmuGateway.chat('claude-haiku-4-5-20251001-v1:0'),
+            model: cmuGateway.chat(CHAT_MODEL),
             system: systemPrompt,
             messages: await convertToModelMessages(messages),
             stopWhen: stepCountIs(5),
@@ -149,7 +156,7 @@ ${JSON.stringify(userProfile, null, 2)}`;
                         
                         try {
                             const { object } = await generateObject({
-                                model: cmuGateway.chat('claude-haiku-4-5-20251001-v1:0'),
+                                model: cmuGateway.chat(CHAT_MODEL),
                                 schema: z.object({
                                     top_matches: z.array(z.object({
                                         id: z.string(),
@@ -207,7 +214,7 @@ matchReason: factual and concise only; no first-person pronouns; no praise or ch
                         
                         try {
                             const { object } = await generateObject({
-                                model: cmuGateway.chat('claude-haiku-4-5-20251001-v1:0'),
+                                model: cmuGateway.chat(CHAT_MODEL),
                                 schema: z.object({
                                     top_matches: z.array(z.object({
                                         id: z.string(),

@@ -7,12 +7,19 @@ const cmuGateway = createOpenAI({
     apiKey: process.env.CMU_GATEWAY_API_KEY,
 });
 
+/**
+ * The gateway lists Anthropic models with a provider prefix
+ * (us.anthropic.<name>). Overridable with CMU_GATEWAY_MODEL so a model
+ * rename is a Vercel setting rather than a code change.
+ */
+const CHAT_MODEL = process.env.CMU_GATEWAY_MODEL || "us.anthropic.claude-haiku-4-5-20251001-v1:0";
+
 export async function POST(req: Request) {
     try {
         const { userProfile } = await req.json();
 
         const result = await generateObject({
-            model: cmuGateway.chat('claude-haiku-4-5-20251001-v1:0'),
+            model: cmuGateway.chat(CHAT_MODEL),
             schema: z.object({
                 suggestions: z.array(z.string()),
             }),
