@@ -93,6 +93,12 @@ export default async function RootLayout({
                 <ArrowRight className="w-[0.9em] h-[0.9em] ml-1 opacity-0 group-hover:opacity-100 transition-all duration-300 group-hover:-rotate-45" strokeWidth={2.5} />
               </a>
               <div className="basis-full h-0 md:hidden" />
+              <a href="/re-braiding" className="group flex items-center hover:text-[#90cde8] transition-all duration-300">
+                <span data-text="Re-Braiding" className="after:content-[attr(data-text)] after:block after:font-medium after:invisible after:h-0 after:overflow-hidden group-hover:font-medium group-hover:underline decoration-1 underline-offset-2 transition-all duration-300">
+                  Re-Braiding
+                </span>
+                <ArrowRight className="w-[0.9em] h-[0.9em] ml-1 opacity-0 group-hover:opacity-100 transition-all duration-300 group-hover:-rotate-45" strokeWidth={2.5} />
+              </a>
               <a href="/projects" className="group flex items-center hover:text-[#90cde8] transition-all duration-300">
                 <span data-text="Projects" className="after:content-[attr(data-text)] after:block after:font-medium after:invisible after:h-0 after:overflow-hidden group-hover:font-medium group-hover:underline decoration-1 underline-offset-2 transition-all duration-300">
                   Projects
