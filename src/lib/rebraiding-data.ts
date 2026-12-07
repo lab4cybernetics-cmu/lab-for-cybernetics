@@ -29,13 +29,6 @@ export interface Session {
       overview?: string;
       materials: SessionMaterial[];
       materialsPendingNote?: string;
-      documentation: SessionMaterial[];
-      documentationPendingNote?: string;
-      context: SessionMaterial[];
-      contextPendingNote?: string;
-      /** Speaker decks and historical reference material. */
-      references: SessionMaterial[];
-      referencesPendingNote?: string;
 }
 
 export const SESSIONS: Session[] = [
@@ -55,12 +48,6 @@ export const SESSIONS: Session[] = [
               { label: "Zoom chat", href: "https://tinyurl.com/Re-Braiding-Documentation" },
               { label: "AI summary", href: "https://tinyurl.com/Re-Braiding-Documentation" },
                       ],
-            documentation: [],
-            documentationPendingNote: "Not yet compiled for this session.",
-            context: [],
-            contextPendingNote: "Not yet compiled for this session.",
-            references: [],
-            referencesPendingNote: "Not yet compiled for this session.",
   },
   {
             number: 2,
@@ -78,12 +65,6 @@ export const SESSIONS: Session[] = [
               { label: "Zoom chat", href: "https://tinyurl.com/Re-Braiding-Documentation" },
               { label: "AI summary", href: "https://tinyurl.com/Re-Braiding-Documentation" },
                       ],
-            documentation: [],
-            documentationPendingNote: "Not yet compiled for this session.",
-            context: [],
-            contextPendingNote: "Not yet compiled for this session.",
-            references: [],
-            referencesPendingNote: "Not yet compiled for this session.",
   },
   {
             number: 3,
@@ -96,12 +77,6 @@ export const SESSIONS: Session[] = [
               "Symposium #3, \u201cLearning & Knowing,\u201d turns to how learning is understood on each side of the split \u2014 from Thorndike\u2019s law of effect and reinforcement learning to the cybernetic account of knowing.",
             materials: [],
             materialsPendingNote: "Materials for this session are still being compiled.",
-            documentation: [],
-            documentationPendingNote: "Not yet compiled for this session.",
-            context: [],
-            contextPendingNote: "Not yet compiled for this session.",
-            references: [],
-            referencesPendingNote: "Not yet compiled for this session.",
   },
   ];
 export interface Insight {

@@ -1,12 +1,10 @@
 /**
  * One symposium's own archive page.
  *
- * The five sections come from "Symposium Page — Draft Content & Structure":
- * Overview, Key Materials, Documentation, Meta & Context, and References /
- * Speaker Materials. Every symposium renders the same five, so a session with
- * nothing compiled yet shows its heading and a pending note rather than
- * disappearing — "a self-contained archive while maintaining a consistent
- * structure across symposium iterations".
+ * Overview, then the materials from the session itself: recording, transcript,
+ * slides, chat, summary. The draft-content doc also listed Documentation, Meta
+ * & Context and References sections; those were dropped because there is no
+ * content for them and an empty heading tells the reader nothing.
  */
 
 import { TitleBar } from "@/components/title-bar";
@@ -35,23 +33,23 @@ export async function generateMetadata({
 
 function MaterialSection({
     heading,
-    blurb,
     items,
     pendingNote,
 }: {
     heading: string;
-    blurb?: string;
     items: SessionMaterial[];
     pendingNote?: string;
 }) {
+    // An empty heading tells the reader nothing. A section appears only when it
+    // has material, or a note that actually says something (e.g. "published
+    // after the session"). Otherwise it stays off the page until there is content.
+    if (items.length === 0 && !pendingNote) return null;
+
     return (
         <section className="border-t border-neutral-200 pt-[24px]">
             <h3 className="font-special-condensed text-[20px] uppercase leading-none tracking-normal text-brand-grey">
                 {heading}
             </h3>
-            {blurb && (
-                <p className="mt-[10px] max-w-[65ch] text-sm leading-snug text-neutral-600">{blurb}</p>
-            )}
             {items.length > 0 ? (
                 <ul className="mt-[14px] flex flex-col gap-[8px]">
                     {items.map((item, i) => (
@@ -121,31 +119,9 @@ export default async function SymposiumPage({
                 )}
 
                 <MaterialSection
-                    heading="Key materials"
-                    blurb="The recording, transcript, slides and summary from the session itself."
+                    heading="Materials"
                     items={session.materials}
                     pendingNote={session.materialsPendingNote}
-                />
-
-                <MaterialSection
-                    heading="Documentation"
-                    blurb="Supporting documentation on how the session was organised and what it covered."
-                    items={session.documentation}
-                    pendingNote={session.documentationPendingNote}
-                />
-
-                <MaterialSection
-                    heading="Meta & context"
-                    blurb="Background on the Re-Braiding Cybernetics & AI project as a whole."
-                    items={session.context}
-                    pendingNote={session.contextPendingNote}
-                />
-
-                <MaterialSection
-                    heading="References & speaker materials"
-                    blurb="Speaker decks and historical reference material connected to this session."
-                    items={session.references}
-                    pendingNote={session.referencesPendingNote}
                 />
             </div>
         </div>
