@@ -11,12 +11,7 @@ import { TitleBar } from "@/components/title-bar";
 import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
 import { BraidPanel } from "@/components/rebraiding/braid-panel";
 import { ActionBlock } from "@/components/rebraiding/action-block";
-import {
-    SESSIONS,
-    INSIGHTS,
-    CURATORS,
-    REGISTRATION_FORM_URL,
-} from "@/lib/rebraiding-data";
+import { SESSIONS, CURATORS, REGISTRATION_FORM_URL } from "@/lib/rebraiding-data";
 import { ArrowRight } from "lucide-react";
 import Link from "next/link";
 
@@ -96,37 +91,6 @@ export default function ReBraidingHubPage() {
                         </Link>
                     ))}
                 </div>
-            </Section>
-
-            <Section heading="Unspoken continuities">
-                <p className="mb-[18px] max-w-[65ch] text-sm leading-snug text-neutral-600">
-                    Questions the sessions actually surfaced — the things neither field expected to
-                    still have in common. This list changes as the series goes on.
-                </p>
-                <ul className="flex flex-col gap-[14px]">
-                    {INSIGHTS.map((insight) => {
-                        const session = SESSIONS.find((s) => s.number === insight.sessionNumber);
-                        return (
-                            <li
-                                key={insight.question}
-                                className="border-t border-neutral-200 pt-[14px] first:border-t-0 first:pt-0"
-                            >
-                                <p className="leading-snug">{insight.question}</p>
-                                {session && (
-                                    <p className="mt-1 text-xs text-neutral-500">
-                                        {`Raised in Symposium #${session.number} · `}
-                                        <Link
-                                            href={`/re-braiding/${session.slug}`}
-                                            className="underline decoration-1 hover:text-brand-blue"
-                                        >
-                                            go to the session
-                                        </Link>
-                                    </p>
-                                )}
-                            </li>
-                        );
-                    })}
-                </ul>
             </Section>
 
             <Section heading="Ask the archive">

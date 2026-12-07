@@ -79,28 +79,6 @@ export const SESSIONS: Session[] = [
             materialsPendingNote: "Materials for this session are still being compiled.",
   },
   ];
-export interface Insight {
-      question: string;
-      sessionNumber: number;
-}
-
-export const INSIGHTS: Insight[] = [
-  {
-            question: "How important was the neural technology of 1956 to \u201cthe split\u201d?",
-            sessionNumber: 1,
-  },
-  {
-            question:
-                          "Why are \u201ceigenforms\u201d relevant to how Cybernetics approaches the representation of knowing?",
-            sessionNumber: 2,
-  },
-  {
-            question:
-                          "Newell and Simon called it \u201ccomplex information processing,\u201d not AI. What changed when the name did?",
-            sessionNumber: 2,
-  },
-  ];
-
 export interface ExhibitStrand {
       label: string;
       title: string;
