@@ -19,25 +19,35 @@ export interface SessionMaterial {
 
 export interface Session {
       number: number;
+      /** URL segment under /re-braiding, e.g. "symposium-1". */
+      slug: string;
       title: string;
       date: string;
       note: string;
       status: "past" | "upcoming";
+      /** Prose for the detail page. Taken from "Symposium Page - Draft Content & Structure". */
+      overview?: string;
       materials: SessionMaterial[];
       materialsPendingNote?: string;
       documentation: SessionMaterial[];
       documentationPendingNote?: string;
       context: SessionMaterial[];
       contextPendingNote?: string;
+      /** Speaker decks and historical reference material. */
+      references: SessionMaterial[];
+      referencesPendingNote?: string;
 }
 
 export const SESSIONS: Session[] = [
   {
             number: 1,
+            slug: "symposium-1",
             title: "The Split",
             date: "March 25, 2026",
             note: "The 1956 break between the fields",
             status: "past",
+            overview:
+              "Symposium #1, \u201cThe Split,\u201d explores questions surrounding the evolving relationship between cybernetics, artificial intelligence, representation, and human-machine collaboration. This symposium establishes the foundation for the Re-Braiding Cybernetics & AI project and documents the conversations, materials, and perspectives developed during the event.",
             materials: [
               { label: "Video", href: "https://tinyurl.com/Re-Braiding-Documentation" },
               { label: "Transcript (open for comments)", href: "https://tinyurl.com/Re-Braiding-Documentation" },
@@ -49,13 +59,18 @@ export const SESSIONS: Session[] = [
             documentationPendingNote: "Not yet compiled for this session.",
             context: [],
             contextPendingNote: "Not yet compiled for this session.",
+            references: [],
+            referencesPendingNote: "Not yet compiled for this session.",
   },
   {
             number: 2,
+            slug: "symposium-2",
             title: "Representation & Process",
             date: "June 24, 2026",
             note: "With Dr. Richard Lewis",
             status: "past",
+            overview:
+              "Symposium #2, \u201cRepresentation & Process,\u201d continues the exploration of cybernetic thought and artificial intelligence through the lens of representation, process, and the relationship between human and computational systems.",
             materials: [
               { label: "Video", href: "https://tinyurl.com/Re-Braiding-Documentation" },
               { label: "Transcript (open for comments)", href: "https://tinyurl.com/Re-Braiding-Documentation" },
@@ -67,19 +82,26 @@ export const SESSIONS: Session[] = [
             documentationPendingNote: "Not yet compiled for this session.",
             context: [],
             contextPendingNote: "Not yet compiled for this session.",
+            references: [],
+            referencesPendingNote: "Not yet compiled for this session.",
   },
   {
             number: 3,
+            slug: "symposium-3",
             title: "Learning & Knowing",
-            date: "September 30, 2026, 12:00 EDT",
+            date: "September 30, 2026",
             note: "With Andrew Barto, PhD (2024 ACM A.M. Turing Award) and Peter Cariani, PhD",
-            status: "upcoming",
+            status: "past",
+            overview:
+              "Symposium #3, \u201cLearning & Knowing,\u201d turns to how learning is understood on each side of the split \u2014 from Thorndike\u2019s law of effect and reinforcement learning to the cybernetic account of knowing.",
             materials: [],
-            materialsPendingNote: "Materials are published here after the session.",
+            materialsPendingNote: "Materials for this session are still being compiled.",
             documentation: [],
             documentationPendingNote: "Not yet compiled for this session.",
             context: [],
             contextPendingNote: "Not yet compiled for this session.",
+            references: [],
+            referencesPendingNote: "Not yet compiled for this session.",
   },
   ];
 export interface Insight {
