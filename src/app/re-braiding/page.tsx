@@ -94,6 +94,9 @@ export default function ReBraidingHubPage() {
             </Section>
 
             <Section heading="Ask the archive">
+                <p className="mb-[14px] max-w-[65ch] text-sm leading-snug text-neutral-600">
+                    Covers Symposia 1–3. Symposium #4 will be added once its transcript is published.
+                </p>
                 <BraidPanel />
             </Section>
 

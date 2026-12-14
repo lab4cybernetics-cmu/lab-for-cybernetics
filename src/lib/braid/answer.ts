@@ -20,7 +20,7 @@ export interface BraidAnswer {
 }
 
 export const REFUSAL =
-  "I couldn't find anything in the Re-Braiding symposium transcripts that answers that. Try rephrasing, or ask about a topic, speaker, or symposium.";
+  "I don't have direct information on that from the Re-Braiding symposium transcripts. Try asking about a topic, a speaker, or a symposium.";
 
 const SYMPOSIUM: Record<string, string> = {
   S1: "Symposium #1: The Split",
