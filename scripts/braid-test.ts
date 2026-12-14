@@ -5,6 +5,8 @@ import { answerQuestion, REFUSAL } from "../src/lib/braid/answer";
 import { search } from "../src/lib/braid/retrieve";
 import { checkRate, _reset, DEFAULT_LIMITS } from "../src/lib/braid/ratelimit";
 import { describeError } from "../src/lib/braid/model";
+import { PASSAGES } from "../src/lib/braid/retrieve";
+import { docLink, videoLink } from "../src/lib/braid/links";
 
 const usage = {
   inputTokens: { total: 1, noCache: 1, cacheRead: 0, cacheWrite: 0 },
@@ -38,7 +40,7 @@ const check = (name: string, ok: boolean, extra = "") => {
   let r = await answerQuestion(q, m);
   check("A. valid citation is kept", !r.refused && r.citations.length === 1 && r.citations[0].speaker === top.speaker,
     `${r.citations[0]?.speaker} ${r.citations[0]?.symposium} ${r.citations[0]?.timestamp}`);
-  check("A. links carried through", r.citations[0]?.doc_url === top.doc_url);
+  check("A. links carried through", r.citations[0]?.doc_url.startsWith(top.doc_url) === true);
 
   // B. real passage, invented quote
   m = mock({ terms }, { answerable: true, answer: "x", citations: [{ id: top.id, quote: "this sentence was never said by anyone" }] });
@@ -87,6 +89,19 @@ const check = (name: string, ok: boolean, extra = "") => {
   check("I. 401 -> 503, no secrets", describeError({ statusCode: 401 }).status === 503 && !/sk-|token/i.test(describeError({ statusCode: 401 }).message));
   check("I. 429 -> busy", /busy/i.test(describeError({ statusCode: 429 }).message));
   check("I. unknown -> 500", describeError(new Error("x")).status === 500);
+
+  // J. citation links: video opens at the cited second; transcript lands on a heading when one exists
+  const s1 = PASSAGES.find((x) => x.source === "S1")!;
+  const s2 = PASSAGES.find((x) => x.source === "S2" && x.section === "The Six Strands")!;
+  const s3 = PASSAGES.find((x) => x.source === "S3")!;
+  check("J. S1 video starts at the cited second", videoLink(s1) === `${s1.video_url}?t=${s1.seconds}`, String(videoLink(s1)));
+  check("J. S3 gets a video link, with time", /1QWDxzSzXqgbA5vzKH5X5jnl2SJ8Yz0rV\/view\?t=\d+$/.test(videoLink(s3) ?? ""), String(videoLink(s3)));
+  check("J. a link that already has a query gets &t=", videoLink({ ...s1, video_url: "https://x.test/v?usp=sharing" })?.endsWith("?usp=sharing&t=" + s1.seconds) === true);
+  check("J. S2 section links to its heading", docLink(s2) === `${s2.doc_url}#heading=h.z3b6yw1rahdt`, docLink(s2));
+  check("J. S1 (no headings) opens the plain document", docLink(s1) === s1.doc_url);
+  check("J. every S2 section in the data has an anchor",
+    PASSAGES.filter((x) => x.source === "S2" && x.section).every((x) => docLink(x).includes("#heading=")));
+  check("J. no passage ends up without a video link", PASSAGES.every((x) => videoLink(x) !== null));
 
   console.log(failed ? `\n${failed} FAILED` : "\nall passed");
   process.exit(failed ? 1 : 0);

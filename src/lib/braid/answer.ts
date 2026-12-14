@@ -1,6 +1,7 @@
 import { generateObject, type LanguageModel } from "ai";
 import { z } from "zod";
 import { search, type Passage } from "./retrieve";
+import { docLink, videoLink } from "./links";
 
 export interface Citation {
   id: string;
@@ -98,8 +99,8 @@ Rules:
       timestamp: p.timestamp,
       section: p.section,
       quote: c.quote.trim(),
-      doc_url: p.doc_url,
-      video_url: p.video_url,
+      doc_url: docLink(p),
+      video_url: videoLink(p),
     });
   }
 
