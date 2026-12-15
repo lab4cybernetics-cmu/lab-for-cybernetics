@@ -149,7 +149,14 @@ export function BraidChat() {
     <div className="mx-auto w-full max-w-3xl space-y-8">
       <div className="space-y-3">
         <div className="flex justify-end">
-          <Button type="button" variant="outline" size="sm" onClick={newPrompt} disabled={!canReset || loading}>
+          <Button
+            type="button"
+            variant="outline"
+            size="sm"
+            onClick={newPrompt}
+            disabled={!canReset || loading}
+            className="border-2 border-blue-600 text-blue-700 hover:bg-blue-50"
+          >
             New prompt
           </Button>
         </div>
@@ -169,7 +176,11 @@ export function BraidChat() {
             aria-label="Your question"
             className="flex-1"
           />
-          <Button type="submit" disabled={loading || question.trim().length < 3}>
+          <Button
+            type="submit"
+            disabled={loading || question.trim().length < 3}
+            className="h-10 border-2 border-blue-800 bg-blue-600 px-6 font-semibold text-white shadow-md hover:bg-blue-700"
+          >
             {loading ? "Searching…" : "Ask Braid"}
           </Button>
         </form>
@@ -240,6 +251,7 @@ export function BraidChat() {
                 type="button"
                 variant="outline"
                 size="sm"
+                className="border-2 border-blue-600 text-blue-700 hover:bg-blue-50"
                 onClick={async () => {
                   const title = defaultTitle(asked);
                   try {
