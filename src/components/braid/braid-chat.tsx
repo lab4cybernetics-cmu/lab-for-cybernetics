@@ -4,6 +4,7 @@ import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { CURATORS } from "@/lib/rebraiding-data";
+import { buildDocx } from "@/lib/braid/export";
 
 interface Citation {
   id: string;
@@ -46,43 +47,26 @@ function defaultTitle(question: string): string {
   return safeFileName(`Braid - ${words} - ${day}`);
 }
 
-function toMarkdown(title: string, question: string, result: Result): string {
-  const lines = [`# ${title}`, "", `**Question:** ${question}`, "", `**Answer:** ${result.answer}`, ""];
-  if (result.citations.length > 0) {
-    lines.push("## Sources", "");
-    result.citations.forEach((c, i) => {
-      lines.push(`${i + 1}. \u201c${c.quote}\u201d`);
-      lines.push(`   ${c.speaker}, ${c.symposium}, ${c.timestamp}${c.section ? `, ${c.section}` : ""}`);
-      lines.push(`   Transcript: ${c.doc_url}`);
-      if (c.video_url) lines.push(`   Video: ${c.video_url}`);
-      lines.push("");
-    });
-  }
-  lines.push(
-    "_From Braid, the Re-Braiding symposium archive assistant. Transcripts are machine-transcribed and lightly edited; check the linked source before quoting anyone._",
-    ""
-  );
-  return lines.join("\n");
-}
+const DOCX_MIME = "application/vnd.openxmlformats-officedocument.wordprocessingml.document";
 
 type SavePicker = (options: {
   suggestedName: string;
   startIn: string;
   types: { description: string; accept: Record<string, string[]> }[];
-}) => Promise<{ createWritable(): Promise<{ write(data: string): Promise<void>; close(): Promise<void> }> }>;
+}) => Promise<{ createWritable(): Promise<{ write(data: Blob): Promise<void>; close(): Promise<void> }> }>;
 
 /** Saves the file. Chrome and Edge open a Save dialog (Downloads first, name editable); other browsers download it directly. */
-async function saveMarkdown(fileName: string, text: string) {
+async function saveDocx(fileName: string, file: Blob) {
   const picker = (window as unknown as { showSaveFilePicker?: SavePicker }).showSaveFilePicker;
   if (typeof picker === "function") {
     try {
       const handle = await picker({
-        suggestedName: `${fileName}.md`,
+        suggestedName: `${fileName}.docx`,
         startIn: "downloads",
-        types: [{ description: "Markdown", accept: { "text/markdown": [".md"] } }],
+        types: [{ description: "Word document", accept: { [DOCX_MIME]: [".docx"] } }],
       });
       const w = await handle.createWritable();
-      await w.write(text);
+      await w.write(file);
       await w.close();
       return;
     } catch (e) {
@@ -90,10 +74,10 @@ async function saveMarkdown(fileName: string, text: string) {
       // anything else (e.g. embedded frame): fall through to a plain download
     }
   }
-  const url = URL.createObjectURL(new Blob([text], { type: "text/markdown;charset=utf-8" }));
+  const url = URL.createObjectURL(file);
   const a = document.createElement("a");
   a.href = url;
-  a.download = `${fileName}.md`;
+  a.download = `${fileName}.docx`;
   document.body.appendChild(a);
   a.click();
   a.remove();
@@ -256,9 +240,13 @@ export function BraidChat() {
                 type="button"
                 variant="outline"
                 size="sm"
-                onClick={() => {
+                onClick={async () => {
                   const title = defaultTitle(asked);
-                  void saveMarkdown(title, toMarkdown(title, asked, result));
+                  try {
+                    await saveDocx(title, await buildDocx(title, asked, result));
+                  } catch {
+                    setError("Couldn't create the download. Please try again.");
+                  }
                 }}
               >
                 Download question and answer
