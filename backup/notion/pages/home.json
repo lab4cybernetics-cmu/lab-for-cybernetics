@@ -15,8 +15,8 @@
     "cover": {
       "type": "file",
       "file": {
-        "url": "https://prod-files-secure.s3.us-west-2.amazonaws.com/4bd526fb-7d8d-8194-a62d-000393ba02cd/10da3792-7a64-4720-89a3-4eb8d73a73d4/unnamed.jpg?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=ASIAZI2LB4665FCAJF4L%2F20261231%2Fus-west-2%2Fs3%2Faws4_request&X-Amz-Date=20261231T160246Z&X-Amz-Expires=3600&X-Amz-Security-Token=IQoJb3JpZ2luX2VjEDsaCXVzLXdlc3QtMiJHMEUCIDDArcEi6jzSBoSdGr4WxrWvAcJHESuhGhfxRLEx0mK6AiEAqvCDR0eKrgqy9x%2FpIuLgPQCZHnfw5kP4NsIYebb42FgqjgQIAxAAGgw2Mzc0MjMxODM4MDUiDHJ7YakDX8zH%2FJLEbyrrA%2FCJOyRCIhlnfKXM0GICLSdw99BGfwvlzc33oEZqy0nE0xhtDVkTDevKmsxBT2ZSXJZIKj34Zc5eu0wSU2VVz3l3GdHoPEgxZIceXrmzgEsy7c8xBGPSyakz%2FIrcEfvEibZosKz4UGUyD9T4RLwJx7sqiuqLmM0Ig1FkSAaKpa4QQdQEWHpcbk5%2Bxln2JiElZg%2FHXT7LyWv%2B6VCFtTwHxjfDYiZIieActsXYEQaRBxsPXlG1bWMWbza3%2FZjXfmCsg3vl%2FaZqdv8%2Ba85A%2Fi%2BYkcdxXwoPDTLuZij7Y0ZNdQ8fX2wgLZswSJiS%2BZq1gCQB0li7Pyb%2BojyMW%2BH9iMMsjaxpjYIoGltwdpX%2B7kIEgFew3zH5FXMmco5xLdyZEwdEjtsTMqcOyERPxYbZEGnAYagkdg8eJ8gSFPbxoWzDftLmRzZW6We0BMaehTtrbgULhTYGrtlpoBGudTi4wxC5vWYbOILr8b72hHbAsjSDrblbo8aAdf%2BcPFkR4XKH3FpnXYCJC7UgH994kr%2FvflCrWaX8K9pLsgBGd2eYPjk%2BT4AmRxNdtKJ4PEFdHMqyvfoku%2FCBxkyFESsU%2FW2T%2F7v5XAVbDFp3S7286qBok7mIwZ6VWjU8m%2BF5BZZkvZPKPw2lzypLc7qpTC8yTiu2MNDm2NkGOpYB%2Fxj0MQGUEkhqcPHFGJJACW0J3qJTg4%2Fy2cTxLQM9R%2FAAaus4mpBc9ogJKscorMmYKXp2L%2FmhhpkH32ekiCFnADZ0b1JidaLHjhUnpenwq7B93GS%2FUQkzOF32m6wn8bFJMHShbquhBSQptAbQcFEn6XvtaNa7YTmD06wkhwz%2F39zU9N0BhUsZFmT5e0%2BEpQ8T2tXGlb9g&X-Amz-Signature=d6a08abbfb1ac549f6c493c85ffd797cddba8e34ea7651b086b8bf16065a2b2c&X-Amz-SignedHeaders=host&x-amz-checksum-mode=ENABLED&x-id=GetObject&x-notion-signing-id=db098853d6c57cce&x-notion-source=api",
-        "expiry_time": "2026-12-31T17:02:46.655Z"
+        "url": "https://prod-files-secure.s3.us-west-2.amazonaws.com/4bd526fb-7d8d-8194-a62d-000393ba02cd/10da3792-7a64-4720-89a3-4eb8d73a73d4/unnamed.jpg?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=ASIAZI2LB4666KRS44OU%2F20270101%2Fus-west-2%2Fs3%2Faws4_request&X-Amz-Date=20270101T162631Z&X-Amz-Expires=3600&X-Amz-Security-Token=IQoJb3JpZ2luX2VjEFQaCXVzLXdlc3QtMiJGMEQCIGZQbdULDtMdSqN1Rz%2BpQIESdoJZpC1zbKhbZWhIaUe5AiAfZwZ%2FReRU549PdoDPhGvqg3jg2xTshTOxW65ri%2BG5WCqOBAgdEAAaDDYzNzQyMzE4MzgwNSIMdL37SgMjZ0fq%2BcuuKusDaE80FQDi29zusedpnQJ3zUW8xn4BgSqdfKq5QioA6JtAfrTrKlrXkmCugnR6woO17si3z5vvIiBSSiJ%2FN%2BfcDwI%2FMrCRPOWi12lkuBi6zsICxkPk8wGoOiG%2FnHeIgD%2FuFl35WQBo3P67UwH2w0GUSPJe%2Fhb79Nxz2HUanVgR9ZJ%2BZeXqW5t5n84tz3cQAS9MBUS8zasvQQpnhBsQ2WgI6Who4QlrWvsAW5V0yQdU0u2LBtPXtSo5FC7pigmO9WAAbOidR6TyzwN2bjjR1zbEOiE3fMuD8Bs7u2Rp9JKAavxIDQh4u04NPAi97M76%2FTn2r4yhJOLV89RsHhugzp0q%2BQ1b3MNWyiPrtT9gDwSQ4LY8qMJt40%2B3HU39D0DTrSOzabKxckTVr3WlVA80Kixhz1aDagwQnrF6mmwGeSC%2FUCXcq9z5%2BtIVP7Ad9g%2Fv2ZZPREfmisKTByAEXA2ztuuDLxohnpY8n3FyWQCnvBJR1ng4cFTiESOtc7qkGTl7crbLjxf%2B7ufmc2lSfm2PY2NJjqXE5h4nLkFCZoFGgQJkKZB0ZdOuUeLbSPaWktYuolg4Hsy5xlai%2BVJ0B%2BfSWIND6T6JIfvsGEO%2FZFzjpb00Laqic0lJ6tAhnZoHtlSj%2BwARY6N1zUtcZMHACkUwkabe2QY6lwHfnF%2F4zQRf6prQ%2F6%2BAI5tDrF0NA%2Frc0F6PWIyUd9uJP0N5eUHQE25CFLpnppsUnDdVBC4WfnnkCL4y%2F3SICYNqeyrhtVAYUO2rlfByLiK02k4YxwlNLvxd1MK05BnOji2pBoioRExy07%2FSkYfjzs%2BKrnNltMaP%2BMqGXkxq8VD9dEqdqqUdkktS2wwUQKqgjQWSC08SsG4M&X-Amz-Signature=4cb9353a9d38023ef013550f1b9b8bf5b39bec8f51aff147802a97748986b406&X-Amz-SignedHeaders=host&x-amz-checksum-mode=ENABLED&x-id=GetObject&x-notion-signing-id=29f79322d011e6b1&x-notion-source=api",
+        "expiry_time": "2027-01-01T17:26:31.067Z"
       }
     },
     "icon": null,
@@ -72,7 +72,7 @@
     "url": "https://app.notion.com/p/Guide-Laboratory-for-Cybernetics-Lab4C-2f5526fb7d8d8005a152c0fd94aab18c",
     "public_url": null,
     "archived": false,
-    "request_id": "e7d938a4-5a62-43bf-85a6-ff6d1ba1241b"
+    "request_id": "30c5f63b-4b14-4782-9010-22b93b3a8084"
   },
   "blocks": [
     {
